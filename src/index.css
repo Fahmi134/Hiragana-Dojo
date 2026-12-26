@@ -1,0 +1,479 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --washi-bg: #FAF6EE;
+    --washi-card: #FFFDF8;
+    --washi-muted: #F2EADB;
+    --washi-border: #E5D9C5;
+    --ink: #1E2438;
+    --ink-soft: #4F5873;
+    --vermilion: #D93829;
+    --vermilion-dark: #B52B1E;
+    --sakura: #F29CB0;
+    --sakura-soft: #FDECEF;
+    --matcha: #2E7D5B;
+    --amber: #D98E26;
+  }
+
+  html,
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--washi-bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+}
+
+.font-kana-klee {
+  font-family: 'Klee One', 'Noto Sans JP', serif;
+}
+
+.font-kana-noto {
+  font-family: 'Noto Sans JP', 'Klee One', sans-serif;
+}
+
+/* Subtle Japanese Washi paper grain + Asanoha warmth */
+.washi-surface {
+  background-color: #FAF6EE;
+  background-image:
+    radial-gradient(rgba(217, 56, 41, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(30, 36, 56, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.washi-card {
+  background-color: #FFFDF8;
+  border: 1.5px solid #E5D9C5;
+  box-shadow: 0 6px 20px -8px rgba(30, 36, 56, 0.1);
+}
+
+.koushi-grid {
+  background-color: #FFFDF9;
+  background-image:
+    linear-gradient(to right, rgba(217, 56, 41, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 56, 41, 0.13) 1px, transparent 1px);
+  background-size: 50% 50%;
+}
+
+.drawing-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
+}
+
+/* Character & Anime Battle Animations */
+@keyframes breathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.02, 0.98);
+  }
+}
+
+@keyframes catDash {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  18% {
+    transform: translateX(-14px) scale(0.94, 1.06);
+  }
+  40% {
+    transform: translateX(70px) scale(1.12, 0.9) rotate(6deg);
+  }
+  60% {
+    transform: translateX(64px) rotate(-2deg);
+  }
+  100% {
+    transform: translateX(0) scale(1, 1);
+  }
+}
+
+@keyframes samuraiDash {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  18% {
+    transform: translateX(14px) scale(0.94, 1.06);
+  }
+  40% {
+    transform: translateX(-70px) scale(1.12, 0.9) rotate(-6deg);
+  }
+  60% {
+    transform: translateX(-64px) rotate(2deg);
+  }
+  100% {
+    transform: translateX(0) scale(1, 1);
+  }
+}
+
+@keyframes afterimageCat {
+  0% {
+    transform: translateX(0) scale(1, 1);
+    opacity: 0;
+  }
+  18% {
+    transform: translateX(-14px) scale(0.94, 1.06);
+    opacity: 0.25;
+  }
+  40% {
+    transform: translateX(70px) scale(1.12, 0.9) rotate(6deg);
+    opacity: 0.45;
+  }
+  65% {
+    transform: translateX(64px) rotate(-2deg);
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateX(0) scale(1, 1);
+    opacity: 0;
+  }
+}
+
+@keyframes afterimageSamurai {
+  0% {
+    transform: translateX(0) scale(1, 1);
+    opacity: 0;
+  }
+  18% {
+    transform: translateX(14px) scale(0.94, 1.06);
+    opacity: 0.25;
+  }
+  40% {
+    transform: translateX(-70px) scale(1.12, 0.9) rotate(-6deg);
+    opacity: 0.45;
+  }
+  65% {
+    transform: translateX(-64px) rotate(2deg);
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateX(0) scale(1, 1);
+    opacity: 0;
+  }
+}
+
+@keyframes knockback {
+  0% {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+  12% {
+    transform: translateX(14px) rotate(6deg);
+    filter: brightness(2.2) saturate(0);
+  }
+  35% {
+    transform: translateX(-6px) rotate(-3deg);
+    filter: brightness(1.25);
+  }
+  60% {
+    transform: translateX(4px);
+    filter: brightness(1);
+  }
+  100% {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes actorVictory {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-14px) scale(1.06);
+  }
+  70% {
+    transform: translateY(-4px) scale(1.02);
+  }
+}
+
+@keyframes actorDefeat {
+  0% {
+    transform: rotate(0deg) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-16deg) translateY(12px);
+    opacity: 0.65;
+  }
+}
+
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-6px, 3px); }
+  20% { transform: translate(6px, -4px); }
+  30% { transform: translate(-5px, -3px); }
+  40% { transform: translate(5px, 4px); }
+  50% { transform: translate(-4px, 2px); }
+  60% { transform: translate(4px, -2px); }
+  70% { transform: translate(-3px, 2px); }
+  80% { transform: translate(2px, -1px); }
+  90% { transform: translate(-1px, 1px); }
+}
+
+@keyframes screenShakeStrong {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-10px, 5px); }
+  20% { transform: translate(10px, -6px); }
+  30% { transform: translate(-9px, -5px); }
+  40% { transform: translate(9px, 5px); }
+  50% { transform: translate(-7px, 4px); }
+  60% { transform: translate(6px, -4px); }
+  70% { transform: translate(-4px, 3px); }
+  80% { transform: translate(3px, -2px); }
+  90% { transform: translate(-2px, 1px); }
+}
+
+@keyframes slashDraw {
+  from {
+    stroke-dashoffset: var(--len, 280);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes slashFade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes impactFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes screenFlash {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes speedLines {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes kanjiPop {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-12deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-6deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05) rotate(-6deg);
+  }
+}
+
+@keyframes damagePop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.4);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.35);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-46px) scale(0.95);
+  }
+}
+
+@keyframes comboPop {
+  0% {
+    transform: scale(1.4) rotate(-4deg);
+  }
+  60% {
+    transform: scale(0.95) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10%) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(260px) translateX(40px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.anim-idle {
+  animation: breathe 2.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.anim-cat-attack {
+  animation: catDash 0.6s cubic-bezier(0.2, 0.9, 0.25, 1);
+  transform-origin: 50% 100%;
+}
+
+.anim-samurai-attack {
+  animation: samuraiDash 0.6s cubic-bezier(0.2, 0.9, 0.25, 1);
+  transform-origin: 50% 100%;
+}
+
+.anim-afterimage-cat {
+  animation: afterimageCat 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  transform-origin: 50% 100%;
+  filter: blur(2px);
+}
+
+.anim-afterimage-samurai {
+  animation: afterimageSamurai 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  transform-origin: 50% 100%;
+  filter: blur(2px);
+}
+
+.anim-hit {
+  animation: knockback 0.5s ease-out;
+  transform-origin: 50% 100%;
+}
+
+.anim-victory {
+  animation: actorVictory 1.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.anim-defeat {
+  animation: actorDefeat 0.6s ease-out forwards;
+  transform-origin: 50% 100%;
+}
+
+.anim-screen-shake {
+  animation: screenShake 0.35s ease-out;
+}
+
+.anim-screen-shake-strong {
+  animation: screenShakeStrong 0.45s ease-out;
+}
+
+.anim-float-damage {
+  animation: damagePop 1.05s ease-out forwards;
+}
+
+.damage-text {
+  -webkit-text-stroke: 2px #FFFDF8;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 rgba(30, 36, 56, 0.25);
+}
+
+.damage-text-crit {
+  color: #F2A516;
+  -webkit-text-stroke: 2.5px #1E2438;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 8px rgba(250, 213, 123, 0.9));
+}
+
+.anim-combo-pop {
+  animation: comboPop 0.35s ease-out;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -16px;
+  pointer-events: none;
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-idle,
+  .anim-victory,
+  .animate-pulse,
+  .animate-bounce,
+  .anim-screen-shake,
+  .anim-screen-shake-strong,
+  .sakura-petal,
+  .anim-afterimage-cat,
+  .anim-afterimage-samurai {
+    animation: none !important;
+  }
+
+  .sakura-petal,
+  [class*="anim-afterimage"] {
+    display: none;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F2EADB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D0C0A6;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B39E7E;
+}

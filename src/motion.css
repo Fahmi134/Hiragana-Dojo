@@ -1,0 +1,102 @@
+/* Lusion Choreography & Bruno Simon Tactile 3D Motion Layer */
+
+.nav-sliding-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 1rem;
+  background: #D93829;
+  box-shadow: 0 6px 16px -4px rgba(217, 56, 41, 0.42);
+  will-change: transform;
+}
+
+.tilt-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 248, 235, 0.18) 32%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  opacity: var(--glare-opacity, 0);
+  transition: opacity 0.25s ease;
+  z-index: 5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card:hover {
+    box-shadow:
+      var(--tilt-shadow-x, 0px) var(--tilt-shadow-y, 12px) 26px -10px rgba(30, 36, 56, 0.18),
+      0 2px 8px -2px rgba(217, 56, 41, 0.08);
+  }
+}
+
+.magnetic-btn {
+  will-change: transform;
+}
+
+@keyframes idleSway {
+  0%, 100% {
+    transform: translateY(0px) scale(1, 1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-2.5px) scale(1.015, 0.985) rotate(1.1deg);
+  }
+  50% {
+    transform: translateY(-3.5px) scale(1.02, 0.98) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-2.5px) scale(1.015, 0.985) rotate(-1.1deg);
+  }
+}
+
+.anim-idle-sway {
+  animation: idleSway 3.1s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.arena-hit-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(217, 56, 41, 0) 48%,
+    rgba(217, 56, 41, 0.42) 100%
+  );
+  box-shadow: inset 0 0 36px rgba(181, 43, 30, 0.55);
+  opacity: 0;
+}
+
+.page-transition-stage {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card::after {
+    display: none;
+  }
+
+  .ambient-sakura-canvas {
+    display: none;
+  }
+
+  .anim-idle-sway {
+    animation: none !important;
+  }
+}
